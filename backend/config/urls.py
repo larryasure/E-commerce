@@ -23,7 +23,10 @@ from django.urls import include, path
 # Every app's urls are added here {later}
 
 api_patterns = [
-    path("", include("accounts.urls"))
+    path("", include("accounts.urls")),
+    path("", include("catalog.urls")),
+    path("", include("cart.urls")),
+    path("", include("orders.urls")),
 ]
 
 

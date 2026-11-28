@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #eef4ed;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+      .wrapper {
+        padding: 40px 0;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .header {
+        background: #0b2545;
+        padding: 36px 30px;
+        text-align: center;
+      }
+      .header h1 {
+        color: #eef4ed;
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: 3px;
+      }
+      .header span {
+        color: #8da9c4;
+      }
+      .body {
+        padding: 36px 32px;
+        color: #134074;
+        line-height: 1.7;
+        font-size: 15px;
+      }
+      .body h2 {
+        color: #0b2545;
+        margin-top: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0;
+      }
+      th {
+        background: #0b2545;
+        color: #fff;
+        padding: 10px;
+        text-align: left;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eef4ed;
+      }
+      .right {
+        text-align: right;
+      }
+      .btn {
+        display: inline-block;
+        padding: 14px 36px;
+        background: #134074;
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+      .note {
+        color: #888;
+        font-size: 13px;
+      }
+      .footer {
+        background: #0b2545;
+        color: #8da9c4;
+        text-align: center;
+        padding: 22px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        <div class="header">
+          <h1>Prime<span>Pack</span></h1>
+        </div>
+        <div class="body">
+          <h2>Order confirmed</h2>
+          <p>
+            Hi <strong>{{ username }}</strong>, thank you for your order! We
+            received your payment and are now processing it.
+          </p>
+
+          <p>
+            <strong>Order number:</strong> {{ order.order_number }}<br />
+            <strong>Date:</strong> {{ order.created_at|date:"F j, Y" }}<br />
+            <strong>Shipping to:</strong> {{ order.shipping_address }}
+          </p>
+
+          <table>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th class="right">Price</th>
+            </tr>
+            {% for item in order.items.all %}
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td class="right">₦ {{ item.price|floatformat:"2g" }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td colspan="2"><strong>Total (including shipping)</strong></td>
+              <td class="right">
+                <strong>₦ {{ order.total_price|floatformat:"2g" }}</strong>
+              </td>
+            </tr>
+          </table>
+
+          <p style="text-align: center; margin: 28px 0">
+            <a href="{{ order_url }}" class="btn">Track your order</a>
+          </p>
+          <p class="note">We will email you again when your order ships.</p>
+        </div>
+        <div class="footer">&copy; 2026 PrimePack. All rights reserved.</div>
+      </div>
+    </div>
+  </body>
+</html>

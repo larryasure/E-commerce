@@ -152,8 +152,7 @@ def confirm_password_reset(request, uid, token):
 
     user.set_password(password)  # hashes the new password
     user.save()
-    # Saving changed the user's password hash, which also cancels this token,
-    # so the same link cannot be used twice.
+
 
     return Response(
         {
@@ -169,8 +168,6 @@ def change_password(request):
     new_password = request.data.get("new_password")
     confirm_password = request.data.get("confirm_password")
 
-    # Return 400 here and NOT 401. Your frontend treats 401 as "login expired"
-    # and would log the user out.
     if not request.user.check_password(old_password or ""):
         return Response(
             {"error": "Old password is incorrect."}, status=status.HTTP_400_BAD_REQUEST

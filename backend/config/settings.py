@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from datetime import timedelta
 from pathlib import Path
-
+from decimal import Decimal
 import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -61,6 +61,9 @@ INSTALLED_APPS = [
     "django_extensions",
     # Apps
     "accounts",
+    "catalog",
+    "cart",
+    "orders",
 ]
 
 MIDDLEWARE = [
@@ -166,9 +169,10 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    # Every endpoint requires login unless stated otherwise.
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+    "DEFAULT_PAGINATION_CLASS": "config.pagination.StandardPagination",
 }
+
 
 
 SIMPLE_JWT = {
@@ -200,3 +204,8 @@ DEFAULT_FROM_EMAIL=env("DEFAULT_FROM_EMAIL", default= "PrimePack <noreply@primep
 # How long verification and password-reset links stay valid. 
 
 PASSWORD_RESET_TIMEOUT= 60 * 60 * 24
+
+
+
+FREE_SHIPPING_THRESHOLD = Decimal(150000)
+SHIPPING_FEE = Decimal(3500)

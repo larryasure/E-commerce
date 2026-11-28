@@ -20,13 +20,13 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "is_verified",
             "customer_id",
         ]
+
         read_only_fields = ["id", "user", "is_verified", "customer_id"]
 
 
 class UserSerializer(serializers.ModelSerializer):
     profile = UserProfileSerializer(read_only=True)
     password = serializers.CharField(write_only=True)
-
     email = serializers.EmailField(
         validators=[
             UniqueValidator(
@@ -48,7 +48,7 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "username", "email", "password", "profile", "is_staff"]
-        read_only_fields = ["id", "is_staff"]
+        read_only_fields = ["id", "is_staff"]  # nobody can make themselves staff
 
     def validate_email(self, value):
         """validate_<fieldname> checks one field. Here we store emails in lowercase."""

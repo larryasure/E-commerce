@@ -4,7 +4,7 @@ from django.template.loader import render_to_string
 
 
 def send_email(subject, user, title, message, button_text="", button_url="", note=""):
-    """Build the HTML email from the template and send it."""
+
     html = render_to_string(
         "accounts/email.html",
         {
@@ -16,17 +16,14 @@ def send_email(subject, user, title, message, button_text="", button_url="", not
             "note": note,
         },
     )
-    # The plain-text version is for email apps that cannot show HTML.
-    text = f"{message}\n\n{button_url}" if button_url else message
 
+    text = f"{message}\n\n{button_url}" if button_url else message
     mail = EmailMultiAlternatives(
         subject, text, settings.DEFAULT_FROM_EMAIL, [user.email]
     )
     mail.attach_alternative(html, "text/html")
     mail.send()
 
-    # Development helper: the console prints emails in a scrambled format,
-    # so we also print the link plainly so you can copy it.
     if settings.DEBUG and button_url:
         print("\n>>> EMAIL LINK:", button_url, "\n")
 
